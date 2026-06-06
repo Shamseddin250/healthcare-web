@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediCare Uni</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    
+    <!-- NAVBAR (keep it outside hero for cleaner structure) -->
+    <nav class="navbar">
+      <div class="navbar__container">
+        <div class="navbar__logo">MediCare Uni</div>
+
+        <ul class="navbar__links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#book">Book</a></li>
+          <li><a href="#appointments">Appointments</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="navbar__toggle" id="menuToggle">☰</div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero">
+      <video class="hero__video" autoplay muted loop playsinline>
+        <source
+          src="./assets/images/Dental-clinic-Commercial-video-1080p-60F.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="hero__container">
+        <div class="hero__content">
+          <h1 class="hero__title reveal">
+            Your Health, <span class="hero__accent">Our Priority</span>
+          </h1>
+
+          <p class="hero__subtitle reveal">
+            Book appointments in seconds, choose your department and doctor, and
+            track your bookings in one place.
+          </p>
+
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary" href="#book">Book Appointment</a>
+            <a class="btn btn--ghost" href="#appointments">View Appointments</a>
+          </div>
+
+          <div class="hero__stats reveal">
+            <div class="stat">
+              <div class="stat__num">5+</div>
+              <div class="stat__label">Departments</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">10+</div>
+              <div class="stat__label">Doctors</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">24/7</div>
+              <div class="stat__label">Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="about__container">
+        <div class="about__content reveal">
+          <div class="about__text">
+            <p class="sectionTag">About Us</p>
+            <h2 class="sectionTitle">University Healthcare Made Simple</h2>
+            <p class="sectionSubtitle">
+              We provide fast and reliable healthcare services for university
+              students and staff. Choose your department, select your doctor,
+              and book appointments in seconds.
+            </p>
+
+            <div class="about__features">
+              <div class="feature">
+                <span>🩺</span>
+                <p>Qualified Specialists</p>
+              </div>
+              <div class="feature">
+                <span>⚡</span>
+                <p>Instant Booking</p>
+              </div>
+              <div class="feature">
+                <span>🔒</span>
+                <p>Private & Secure</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__image">
+            <img
+              src="./assets/images/5 recomendaciones para contratar el mejor seguro de salud.jpg"
+              alt="Healthcare team"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- BOOK -->
+      <section id="book" class="book">
+        <div class="book__container">
+          <div class="book__header reveal">
+            <p class="sectionTag">Book</p>
+            <h2 class="sectionTitle">Appointment Registration</h2>
+            <p class="sectionSubtitle">
+              Select department and doctor, then choose a date from the calendar
+              and pick an available time slot.
+            </p>
+          </div>
+
+          <div class="book__grid book__grid--wide">
+            <!-- FORM -->
+            <form
+              id="appointmentForm"
+              class="formCard reveal"
+              autocomplete="off"
+            >
+              <div class="formRow">
+                <div class="field">
+                  <label for="fullName">Full Name</label>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    placeholder="e.g., John Smith"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone Number</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="e.g., 0551234567"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="formRow">
+                <div class="field">
+                  <label for="department">Department</label>
+                  <select id="department" name="department" required>
+                    <option value="" selected disabled>
+                      Choose department
+                    </option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="doctor">Doctor</label>
+                  <select id="doctor" name="doctor" required disabled>
+                    <option value="" selected disabled>Choose doctor</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Calendar + Time Slots -->
+              <div class="pickerGrid">
+                <div class="pickerCard">
+                  <div class="pickerHeader">
+                    <h3 class="pickerTitle">Select Date</h3>
+                    <div class="pickerNav">
+                      <button
+                        type="button"
+                        class="navBtn"
+                        id="calPrev"
+                        aria-label="Previous month"
+                      >
+                        ‹
+                      </button>
+                      <div class="monthLabel" id="monthLabel">Month</div>
+                      <button
+                        type="button"
+                        class="navBtn"
+                        id="calNext"
+                        aria-label="Next month"
+                      >
+                        ›
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="weekdays" aria-hidden="true">
+                    <span>Mon</span><span>Tue</span><span>Wed</span
+                    ><span>Thu</span><span>Fri</span><span>Sat</span
+                    ><span>Sun</span>
+                  </div>
+
+                  <div class="calendar" id="calendar" aria-label="Calendar"></div>
+
+                  <div class="legend">
+                    <span class="dot dot--today"></span><span>Today</span>
+                    <span class="dot dot--selected"></span><span>Selected</span>
+                    <span class="dot dot--disabled"></span><span>Disabled</span>
+                  </div>
+                </div>
+
+                <div class="pickerCard">
+                  <div class="pickerHeader">
+                    <h3 class="pickerTitle">Select Time</h3>
+                    <p class="pickerHint" id="slotHint">
+                      Choose doctor + date to see available times.
+                    </p>
+                  </div>
+
+                  <div class="slotsWrap" id="timeSlots" aria-label="Time slots"></div>
+                </div>
+              </div>
+
+              <!-- hidden values -->
+              <input type="hidden" id="selectedDate" name="selectedDate" />
+              <input type="hidden" id="selectedTime" name="selectedTime" />
+
+              <div class="field">
+                <label for="notes">Notes (optional)</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Any notes..."
+                ></textarea>
+              </div>
+
+              <div class="formActions">
+                <button type="submit" class="btn btn--primary" id="submitBtn">
+                  Add Appointment
+                </button>
+                <button type="button" class="btn btn--ghost" id="resetBtn">
+                  Reset
+                </button>
+              </div>
+
+              <div
+                class="formMessage"
+                id="formMessage"
+                role="status"
+                aria-live="polite"
+              ></div>
+            </form>
+
+            <!-- SUMMARY -->
+            <aside class="summaryCard reveal" aria-label="Booking summary">
+              <h3 class="summaryTitle">Booking Summary</h3>
+
+              <div class="summaryGrid">
+                <div class="sumItem">
+                  <span class="sumLabel">Department</span>
+                  <span class="sumValue" id="sumDept">—</span>
+                </div>
+                <div class="sumItem">
+                  <span class="sumLabel">Doctor</span>
+                  <span class="sumValue" id="sumDoctor">—</span>
+                </div>
+                <div class="sumItem">
+                  <span class="sumLabel">Date</span>
+                  <span class="sumValue" id="sumDate">—</span>
+                </div>
+                <div class="sumItem">
+                  <span class="sumLabel">Time</span>
+                  <span class="sumValue" id="sumTime">—</span>
+                </div>
+              </div>
+
+              <div class="summaryNote">
+                <strong>Note:</strong> Booked slots are disabled automatically.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPOINTMENTS LIST (FULL, FIXED) -->
+      <section id="appointments" class="appointments">
+        <div class="appointments__container">
+          <div class="appointments__header reveal">
+            <p class="sectionTag">Appointments</p>
+            <h2 class="sectionTitle">Registered Appointments</h2>
+            <p class="sectionSubtitle">
+              Search, filter, and manage appointments. You can edit or delete any record.
+            </p>
+          </div>
+
+          <div class="controls reveal">
+            <div class="control">
+              <label for="searchInput">Search (name/phone)</label>
+              <input id="searchInput" type="text" placeholder="Type to search..." />
+            </div>
+
+            <div class="control">
+              <label for="filterDepartment">Filter by department</label>
+              <select id="filterDepartment">
+                <option value="">All departments</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="sortSelect">Sort</label>
+              <select id="sortSelect">
+                <option value="upcoming" selected>Upcoming (date/time)</option>
+                <option value="latest">Latest created</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="listWrap reveal">
+            <div class="listTop">
+              <div class="count" id="countText"> appointments</div>
+              <button class="btn btn--ghost" type="button" id="clearAllBtn">
+                Clear All
+              </button>
+            </div>
+
+            <div class="table" role="table" aria-label="Appointments table">
+              <div class="table__head" role="row">
+                <div class="cell cell--head" role="columnheader">Name</div>
+                <div class="cell cell--head" role="columnheader">Phone</div>
+                <div class="cell cell--head" role="columnheader">Department</div>
+                <div class="cell cell--head" role="columnheader">Doctor</div>
+                <div class="cell cell--head" role="columnheader">Date/Time</div>
+                <div class="cell cell--head" role="columnheader">Actions</div>
+              </div>
+
+              <div id="appointmentsBody" class="table__body" role="rowgroup"></div>
+            </div>
+
+            <div class="emptyState" id="emptyState">
+              No appointments yet. Add your first appointment from the form above.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT (placeholder for now) -->
+      <section id="contact" class="contact">
+        <div class="book__container">
+          <div class="book__header reveal">
+            <p class="sectionTag">Contact</p>
+            <h2 class="sectionTitle">Get in Touch</h2>
+            <div class="contact-map">
+  <iframe
+    src="https://www.google.com/maps?q=Altinbas%20University%20Mahmutbey%20Campus&output=embed"
+    width="100%"
+    height="250"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+</div>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>CE302 Project</h3>
+      <p>Modern clinic appointment management system.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Email: info@clinic.com</p>
+      <p>Phone: +90 555 555 5555</p>
+      <p>Istanbul, Turkey</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 CE302 Project — All Rights Reserved</p>
+  </div>
+</footer>
+<button id="scrollUp">↑</button>
+<button id="scrollDown">↓</button>
+<a href="https://wa.me/905551234567" 
+   class="whatsapp-button" 
+   target="_blank">
+   <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" 
+        alt="WhatsApp">
+</a>
+    </main>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
